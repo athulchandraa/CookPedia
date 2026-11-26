@@ -1,1 +1,77 @@
-<p>recipes works!</p>
+<app-header/>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <h4>Filter</h4>
+            <button (click)="getAllRecipes()" class="btn">All</button>
+            <!-- Cuisine -->
+                    <div>
+                        <div>
+                            <p class="d-inline-flex gap-1">
+                            <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+                            Cuisine
+                            </button>
+                            </p>
+                            <div class="collapse" id="collapseExample">
+                            <!-- Duplicate Cuisine -->
+                             @for(cuisine of cuisineArray();track $index){
+                                <button (click)="filterRecipe('cuisine',cuisine)" class="btn">{{cuisine}}</button>
+                             }
+                             
+                            </div>
+
+                            
+                        </div>
+
+
+                        <!-- Meal Filter -->
+                        <div>
+                            <p class="d-inline-flex gap-1">
+                            <button class="btn btn-light" type="button" data-bs-toggle="collapse" data-bs-target="#mealCollapse" aria-expanded="false" aria-controls="collapseExample">
+                            Meals
+                            </button>
+                            </p>
+                            <div class="collapse" id="mealCollapse">
+                            <!-- Duplicate Meals -->
+                             @for(meal of mealArray();track $index){
+                                <button (click)="filterRecipe('mealType',meal)" class="btn">{{meal}}</button>
+                             }
+                             
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content Part -->
+        </div>
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>All Recipie</h1>
+                <input [(ngModel)]="searchKey" type="text" placeholder="Search Recipe Name..." class="form-control w-50" name="" id="">
+            </div>
+            <div class="row my-3">
+                <!-- Duplicating -->
+                @for(recipe of allRecipes() | search:searchKey  | paginate: { itemsPerPage: 9, currentPage: p }; track $index){
+                    <div class="col-lg-4">
+                    <div class="p-3">
+                        <img class="card-img-top img-fluid" [src]=recipe.image alt="Recipe">
+                        <div class="card-body">
+                            <h4 class="card-title mt-2">{{recipe.name}}</h4>
+                            <p class="card-text">Cuisine :{{recipe.cuisine}}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+                @if((allRecipes() | search:searchKey).length==0){
+                    <h3 class="text-danger">Recipie Not Found</h3>
+                }
+            </div>
+
+            <pagination-controls (pageChange)="p = $event"></pagination-controls>
+
+        </div>
+
+    </div>
+
+</div>
+
+<app-footer/>

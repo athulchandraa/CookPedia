@@ -1,1 +1,41 @@
-<p>contact works!</p>
+<app-header/>
+<div class="container my-2">
+    <div class="row bg-success text-light align-items-center" style="height: 350px";>
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <h1>Contact Us!</h1>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Obcaecati debitis ducimus cum cupiditate, alias maiores hic iure corrupti reiciendis accusantium inventore accusamus voluptatibus. Voluptatem doloremque iusto vel corrupti tenetur doloribus!
+            Voluptas eaque voluptates dolor quo tempore explicabo vel aspernatur! Distinctio magni nemo consectetur facilis obcaecati minus optio odit ad, beatae aliquid dolorum culpa eos ipsa qui, voluptatum debitis possimus hic.</p>
+        </div>
+        <div class="col-lg-2"></div>
+    </div>
+    <div class="row my-5 alighn-items-center">
+        <div class="col-lg-1"></div>
+        <div class="col-lg-4">
+            <h1>Get in Touch</h1>
+            <p class="text-align-justify">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aperiam tempore possimus voluptatibus debitis nihil, cupiditate maxime reiciendis similique reprehenderit facere officia earum dolorem deleniti laudantium veniam tenetur enim minima vel.</p>
+        </div>
+        <div class="col-lg-2"></div>
+        <div class="col-lg-4">
+            <form class="shadow border p-5 rounded">
+                <h3>Client Testimony</h3>
+                <div class="mb-3 mt-3">
+                    <input [(ngModel)]="name" type="text" placeholder="Name" class="form-control">
+                </div>
+                <div class="mb-3 mt-3">
+                    <input [(ngModel)]="email" type="text" placeholder="Email" class="form-control">
+                </div>
+                <div class="mb-3 mt-3">
+                    <textarea [(ngModel)]="message" class="form-control" name="" placeholder="Message" id=""></textarea>
+                </div>
+                <div class="mb-3">
+                    By submitting you agree with out Terms and Conditions
+                </div>
+                <div class="mb-3 float-end">
+                    <button type="submit" class="btn btn-success">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<app-footer/>

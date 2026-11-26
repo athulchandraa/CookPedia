@@ -10,7 +10,7 @@
 .scroll-text{
     white-space: nowrap;
     display: inline-block;
-    animation: scroll-left 100s linear infinite;
+    animation: scroll-left 10s linear infinite;
 }
 
 @keyframes scroll-left{

@@ -22,14 +22,16 @@
             <p>Our Most Popular Recipe of the Week</p>
             <a routerLink="/recipes">View All</a>
         </div>
-        <div class="row my-3">
+        <div class="row my-3 justify-content-center align-items-center gap-5">
             <!-- each card Duplicate 6 Cards -->
-             <div class="col-lg p-2">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjkFwNfcsAs4ILPWZRlim_o9lZDEoRiVeYnPk5wGkKz7rIS1aJK_RcyAU&s=10" alt="Avil Milk">
+             @for (recipe of allRecipes |async |slice:0:6; track $index) {
+                <div class="col-lg-3 p-2 border ms-3">
+                <img height="100" [src]="recipe.image" alt="Avil Milk">
                 <div class="card-body">
-                    <h5>Name of Recipe</h5>
+                    <h5>{{recipe.name}}</h5>
                 </div>
              </div>
+             }
         </div>
      </section>
      <!-- Popular Recipe -->
