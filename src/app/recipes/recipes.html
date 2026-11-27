@@ -51,7 +51,7 @@
             <div class="row my-3">
                 <!-- Duplicating -->
                 @for(recipe of allRecipes() | search:searchKey  | paginate: { itemsPerPage: 9, currentPage: p }; track $index){
-                    <div class="col-lg-4">
+                    <div (click)="viewRecipe(recipe._id)" class="col-lg-4">
                     <div class="p-3">
                         <img class="card-img-top img-fluid" [src]=recipe.image alt="Recipe">
                         <div class="card-body">

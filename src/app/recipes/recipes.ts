@@ -5,6 +5,7 @@ import { Component, inject, signal } from '@angular/core';
 import { SearchPipe } from '../pipes/search-pipe';
 import { FormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [Header,Footer,SearchPipe,FormsModule,NgxPaginationModule],
@@ -20,6 +21,7 @@ export class Recipes {
   mealArray:any=signal([])
   searchKey:string=""
   p: number = 1;
+  route=inject(Router)
 
   ngOnInit(){
     this.getAllRecipes()
@@ -50,6 +52,16 @@ export class Recipes {
 
   filterRecipe(key:string,value:string){
     this.allRecipes.set(this.dummyAllRecipe.filter((item:any)=>item[key]==value))
+  }
+
+  viewRecipe(recipeid:string){
+    if(sessionStorage.getItem("token")){
+      this.route.navigateByUrl(`recipes/${recipeid}`)
+
+    }else{
+      alert("Please login to access More...")
+      this.route.navigateByUrl('/login')
+    }
   }
 
 

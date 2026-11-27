@@ -1,1 +1,40 @@
-<p>login works!</p>
+<div class="container" style="height:100vh ;">
+
+    <div class="border p-5 mt-5">
+
+        <div class="text-center">
+            <h2>Login</h2>
+            <p>Please Login </p>
+        </div>
+
+        <div class="border m-2 p-2 rounded">
+            <form [formGroup]="loginForm" (ngSubmit)="submitLoginbtn()">
+                <h3 class="text-center">CookPedia</h3>
+                <div class="mb-2">
+                    <input name="email" formControlName="email" class="form-control" placeholder="Email" type="text">
+                </div>
+                @if (loginForm.get('email')?.errors && loginForm.get('email')?.touched) {
+                    <div class="text-danger mb-3">
+                        Invalid Username
+                    </div>
+                }
+                <div class="mb-2">
+                    <input name="password" formControlName="password" class="form-control" placeholder="Password" type="text">
+                </div>
+                @if (loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
+                    <div class="text-danger mb-3">
+                        Invalid Username
+                    </div>
+                }
+                <div class="mb-2">
+                    <button type="submit" class="btn btn-success">Login</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+
+<app-footer></app-footer>

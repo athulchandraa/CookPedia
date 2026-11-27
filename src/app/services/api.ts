@@ -26,4 +26,10 @@ export class Api {
     registerAPI(reqBody:any){
         return this.http.post<any[]>(`${this.server_url}/register-user`,reqBody)
     }
+
+    //http://localhost:3000/feedbacks : Post request by Login component when Login btn clicked
+
+    loginAPI(reqBody:any){
+        return this.http.post<any[]>(`${this.server_url}/login-user`,reqBody)
+    }
 }
