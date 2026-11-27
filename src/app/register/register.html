@@ -1,1 +1,60 @@
-<p>register works!</p>
+<div class="container">
+
+    <div class="row align-items-center" style="height: 100vh; background-image: url('https://img.magnific.com/premium-photo/kitchen-utensil-with-herbs-spices-food-background-top-view-white-with-copy-space_1040174-1578.jpg?semt=ais_hybrid&w=740&q=80');">
+        <div class="col-lg-1"></div>
+        <div class="col-lg-4">
+            <h1>Create new Account</h1>
+            <h5>Whats you will Get</h5>
+            <ul>
+                <li>Food</li>
+                <li>Food</li>
+                <li>Food</li>
+                <li>Happy Alleeyy</li>
+            </ul>
+        </div>
+        <div class="col-lg-5">
+            <form action="" [formGroup]="registerForm" (ngSubmit)="submitRegister()" style="background-color: rgb(0, 0, 0,0.6);" class="border rounded shadow p-5">
+                <div class="text-center mb-3 text-light d-flex justify-items-center align-items-center gap-3">
+                    <li class="fa-solid fa-utensils"></li>
+                    <h3>CookPedia</h3>
+                </div>
+                <div class="text-center mb-3 text-light">
+                    <input type="text" class="form-control" formControlName="username" name="username" placeholder="Username" name="" id="">
+                </div>
+
+                @if (registerForm.get('username')?.errors && registerForm.get('username')?.touched) {
+                    <div class="text-danger mb-3">
+                        Invalid Username
+                    </div>
+                }
+
+                <div class="text-center mb-3 text-light">
+                    <input type="text" class="form-control" formControlName="email" name="email" placeholder="Email" name="" id="">
+                </div>
+
+                @if (registerForm.get('email')?.errors && registerForm.get('email')?.touched) {
+                    <div class="text-danger mb-3">
+                        Invalid Email
+                    </div>
+                }
+
+                <div class="text-center mb-3 text-light">
+                    <input type="text" class="form-control" formControlName="password" name="password" placeholder="Password" name="" id="">
+                </div>
+
+                @if (registerForm.get('password')?.errors && registerForm.get('password')?.touched) {
+                    <div class="text-danger mb-3">
+                        Invalid Password
+                    </div>
+                }
+
+                <div class="mb-3 grid text-center">
+                    <button type="submit" class="btn btn-success">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<app-footer/>

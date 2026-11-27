@@ -18,6 +18,12 @@ export class Api {
     //http://localhost:3000/feedbacks : Post request by Contact when submit btn clicked
 
     saveFeedbackAPI(reqBody:any){
-        return this.http.get<any[]>(`${this.server_url}/feedbacks`)
+        return this.http.post<any[]>(`${this.server_url}/feedbacks`,reqBody)
+    }
+
+    //http://localhost:3000/feedbacks : Post request by Register component when Register btn clicked
+
+    registerAPI(reqBody:any){
+        return this.http.post<any[]>(`${this.server_url}/register-user`,reqBody)
     }
 }

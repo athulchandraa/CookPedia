@@ -17,22 +17,32 @@
         </div>
         <div class="col-lg-2"></div>
         <div class="col-lg-4">
-            <form class="shadow border p-5 rounded">
+            <form #feedbackForm="ngForm" (ngSubmit)="submitFeedback(feedbackForm)" class="shadow border p-5 rounded">
                 <h3>Client Testimony</h3>
                 <div class="mb-3 mt-3">
-                    <input [(ngModel)]="name" type="text" placeholder="Name" class="form-control">
+                    <input #username="ngModel" [(ngModel)]="name" type="text" placeholder="Name" name="name" class="form-control" required pattern="[a-zA-Z ]*">
                 </div>
+                @if (username.invalid && username.touched) {
+                    <div class="text-danger mb-3">Invalid Name</div>
+                }
+
                 <div class="mb-3 mt-3">
-                    <input [(ngModel)]="email" type="text" placeholder="Email" class="form-control">
+                    <input #usermail="ngModel" [(ngModel)]="email" type="text" placeholder="Email" required="email" name="email" class="form-control">
                 </div>
+                @if (usermail.invalid && usermail.touched) {
+                    <div class="text-danger mb-3">Invalid Email</div>
+                }
                 <div class="mb-3 mt-3">
-                    <textarea [(ngModel)]="message" class="form-control" name="" placeholder="Message" id=""></textarea>
+                    <textarea #usermessage="ngModel" [(ngModel)]="message" class="form-control" name="messsage" placeholder="Message" id="" required=""></textarea>
                 </div>
+                @if (usermessage.invalid && usermessage.touched) {
+                    <div class="text-danger mb-3">Invalid Message</div>
+                }
                 <div class="mb-3">
                     By submitting you agree with out Terms and Conditions
                 </div>
                 <div class="mb-3 float-end">
-                    <button type="submit" class="btn btn-success">Submit</button>
+                    <button [disabled]="feedbackForm.invalid" type="submit" class="btn btn-success">Submit</button>
                 </div>
             </form>
         </div>
