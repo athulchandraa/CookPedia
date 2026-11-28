@@ -1,1 +1,39 @@
-<p>collection works!</p>
+<app-header></app-header>
+
+<div class="container">
+    <div class="row p-5 bg-success text-center text-light">
+        <h1>Recipe Collection</h1>
+    </div>
+    @if (recipeCollection.length>0) {
+        <div class="row my-5">
+        <!-- Duplicate -->
+         @for (item of recipeCollection; track $index) {
+            <div class="col-lg-3">
+            <div class="p-3">
+
+                <div class="card" style="width: 18rem;">
+                    <img height="250" [src]="item.image" alt="...">
+                    <div class="card-body">
+                        <div class="d-flex">
+                            <h5 class="card-title">{{item.name}}</h5>
+                            <button (click)="deleteRecipe(item._id)" class="btn"><i class="fa-solid fa-trash text-danger"></i></button>
+                        </div>
+                       
+                        
+                    </div>
+                </div>
+
+            </div>
+         </div>
+         }
+         
+    </div>
+    }@else {
+        <div class="d-flex justify-content-center">
+            <img src="https://assets-v2.lottiefiles.com/a/0953d504-117d-11ee-aa49-1f149204cb5f/9uZcoEJaoF.gif" alt="">
+        </div>
+    }
+</div>
+
+
+<app-footer></app-footer>

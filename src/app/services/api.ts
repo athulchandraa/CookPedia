@@ -32,4 +32,49 @@ export class Api {
     loginAPI(reqBody:any){
         return this.http.post<any[]>(`${this.server_url}/login-user`,reqBody)
     }
+
+
+    // randum cheyynam
+
+    viewRecipeAPI(recipeId:string):Observable<any>{
+        return this.http.get<any>(`${this.server_url}/recipe/${recipeId}`)
+    }
+
+     relatedRecipeAPI(recipeId:string,cuisine:string):Observable<any>{
+        return this.http.get<any>(`${this.server_url}/related-recipe/${recipeId}?cuisine=${cuisine}`)
+    }
+
+
+
+
+
+
+
+
+    saveRecipeCollectionAPI(recipeId:string,recipe:any){
+        return this.http.post(`${this.server_url}/user-collection/${recipeId}`,recipe)
+    }
+
+    //Get User Collectiion
+
+    getRecipeCollectionAPI(){
+    return this.http.get(`${this.server_url}/user-collection`)
+    }
+
+
+    //Delete Recipe From Collectiion
+    deleteRecipeCollectionAPI(id:string){
+    return this.http.delete(`${this.server_url}/recipe-delete/${id}`)
+    }
+
+    //Download Recipe
+    downloadRecipeAPI(id:string,recipe:any){
+    return this.http.post(`${this.server_url}/download/${id}`,recipe)
+    }
+
+
+    //When page loads download list of user get
+    getDownloadRecipeAPI():Observable<any>{
+    return this.http.get(`${this.server_url}/download-list`)
+    }
 }
