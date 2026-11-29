@@ -34,15 +34,28 @@ export class Api {
     }
 
 
+    //http://localhost:3000/recipe/id : get single recipe details
+
+    getRecipeAPI(recipeId:string):Observable<any>{
+        return this.http.get<any[]>(`${this.server_url}/recipe/${recipeId}`)
+    }
+
+
+
+    //http://localhost:3000/related-recipe/:id?cuisine=Italian : get Related recipe details
+
+    relatedRecipeAPI(recipeId:string,cuisine:string):Observable<any>{
+        return this.http.get<any>(`${this.server_url}/related-recipe/${recipeId}?cuisine=${cuisine}`)
+    }
+
+
     // randum cheyynam
 
     viewRecipeAPI(recipeId:string):Observable<any>{
         return this.http.get<any>(`${this.server_url}/recipe/${recipeId}`)
     }
 
-     relatedRecipeAPI(recipeId:string,cuisine:string):Observable<any>{
-        return this.http.get<any>(`${this.server_url}/related-recipe/${recipeId}?cuisine=${cuisine}`)
-    }
+
 
 
 

@@ -1,11 +1,14 @@
-import { Component, inject } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Api } from '../services/api';
 import { jsPDF } from 'jspdf'
 import { autoTable } from 'jspdf-autotable'
+import { AsyncPipe, JsonPipe } from '@angular/common';
+import { Header } from '../header/header';
+import { Footer } from '../footer/footer';
 
 @Component({
-  imports: [],
+  imports: [AsyncPipe, JsonPipe, Header, Footer, RouterLink],
   selector: 'app-view',
   styleUrl: './view.css',
   templateUrl: './view.html',
@@ -16,15 +19,31 @@ export class View {
   recipeId=this.route.snapshot.params['id']
   api=inject(Api)
   recipe=this.api.viewRecipeAPI(this.recipeId)
-  // relatedRecipes:any=signal([])
+  relatedRecipes:any=signal([])
   router=inject(Router)
 
+    ngOnInit(){
+      this.recipe.subscribe((res:any)=>{
+        this.getAllRelatedRecipes(this.recipeId,res.cuisine)
+      })
+  }
 
-  // ngOnInit(){
-  //   this.recipe.subscribe((res:any)=>{
+
+  getAllRelatedRecipes(id:string,cuisine:string){
+    this.api.relatedRecipeAPI(id,cuisine).subscribe((res:any)=>{
+      this.relatedRecipes.set(res)
+      console.log(this.relatedRecipes());
       
-  //   })
-  // }
+    })
+  }
+
+  viewRelatedRecipe(id:string,cuisine:string){
+    this.recipe=this.api.viewRecipeAPI(id)
+    this.getAllRelatedRecipes(id,cuisine)
+
+    //NAVIGATION
+    this.router.navigateByUrl(`/recipes/${id}`)
+  }
 
 
   saveRecipe(){
