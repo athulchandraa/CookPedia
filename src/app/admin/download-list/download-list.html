@@ -1,1 +1,33 @@
-<p>download-list works!</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-2">
+            <app-admin-sidebar></app-admin-sidebar>
+        </div>
+        <div class="col">
+            <h1>Download List</h1>
+            <table class="table my-5 table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Recipe ID</th>
+                        <th>Recipe Name</th>
+                        <th>Recipe Cuisine</th>
+                        <th>Download Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Duplication -->
+                     @for (recipe of allDownloadList | async; track $index ; let i= $index) {
+                        <tr>
+                            <td>{{i+1}}</td>
+                            <td>{{recipe.recipeId}}</td>
+                            <td>{{recipe.name}}</td>
+                            <td>{{recipe.cuisine}}</td>
+                            <td>{{recipe.count}}</td>
+                        </tr>
+                     }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

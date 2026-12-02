@@ -97,4 +97,22 @@ export class Api {
     editUserImageAPI(userId:string,reqBody:any){
     return this.http.put(`${this.server_url}/user/${userId}`,reqBody)
     }
+
+
+    
+    //Get all Users - ADMIN
+    getUserListAPI():Observable<any>{
+    return this.http.get(`${this.server_url}/get-users`)
+    }
+
+
+    //Get all Feedback - ADMIN
+    getFeedbackAPI():Observable<any>{
+    return this.http.get(`${this.server_url}/get-all-feedback`)
+    }
+
+    //Get all Downloads - ADMIN
+    getDownloadListAPI():Observable<any>{
+    return this.http.get(`${this.server_url}/get-all-downloads`)
+    }
 }

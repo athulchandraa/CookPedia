@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Api } from '../../services/api';
 
 @Component({
   selector: 'app-download-list',
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './download-list.css',
   templateUrl: './download-list.html',
 })
-export class DownloadList {}
+export class DownloadList {
+  api=inject(Api)
+  allDownloadList=this.api.getDownloadListAPI()
+}
