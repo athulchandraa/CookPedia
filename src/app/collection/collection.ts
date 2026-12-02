@@ -20,14 +20,14 @@ export class Collection {
   getUsercollection(){
     this.api.getRecipeCollectionAPI().subscribe((res:any)=>{
       this.recipeCollection.set(res)
-      console.log(this.recipeCollection);
+      console.log(this.recipeCollection());
     })
   }
 
   deleteRecipe(id:string){
     this.api.deleteRecipeCollectionAPI(id).subscribe((res:any)=>{
       alert(`${res.name} has been Deleted From Collection`)
-      
+      this.getUsercollection()
     })
   }
 }

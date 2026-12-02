@@ -90,4 +90,11 @@ export class Api {
     getDownloadRecipeAPI():Observable<any>{
     return this.http.get(`${this.server_url}/download-list`)
     }
+
+
+
+    //Edit User Image
+    editUserImageAPI(userId:string,reqBody:any){
+    return this.http.put(`${this.server_url}/user/${userId}`,reqBody)
+    }
 }

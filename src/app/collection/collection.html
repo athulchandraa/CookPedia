@@ -4,10 +4,10 @@
     <div class="row p-5 bg-success text-center text-light">
         <h1>Recipe Collection</h1>
     </div>
-    @if (recipeCollection.length>0) {
+    @if (recipeCollection().length>0) {
         <div class="row my-5">
         <!-- Duplicate -->
-         @for (item of recipeCollection; track $index) {
+         @for (item of recipeCollection(); track $index) {
             <div class="col-lg-3">
             <div class="p-3">
 

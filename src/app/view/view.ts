@@ -48,17 +48,19 @@ export class View {
 
   saveRecipe(){
     this.recipe.subscribe((res:any)=>{
-      console.log(res);
-
+      console.log(res._id,res.name,res.image);
+      this.addToCollection(res._id,res.name,res.image)
     })
   }
 
   addToCollection(id:string,name:string,image:string){
+    console.log(id,name,image);
+    
     this.api.saveRecipeCollectionAPI(id,{name,image}).subscribe({
       next:(res:any)=>{
         alert(`${res.name} has successfully added to your collection`)
       },error(res:any){
-        console.log(res.error);
+        console.log(res);
       }
     })
   }
@@ -75,7 +77,8 @@ export class View {
       console.log(res);
 
       //Generate PDF
-      alert("Pdf On the Way")
+      
+      this.generatePdf(recipe)
       
     })
 

@@ -1,1 +1,54 @@
-<p>profile works!</p>
+<app-header></app-header>
+
+<div class="container">
+
+    <div class=" ">
+        <div class="p-5 ">
+            <h2>My Profile</h2>
+            <div class="my-3 ">
+                <div>
+                    <img style="height: 150px;" [src]="imageURL()" alt="">
+                </div>
+               
+                <label for="uploading">
+                    <input (change)="handleUploadImage($event)" id="uploading" hidden type="file">
+                    <span style="margin-left: 150px; margin-top: -30px;" class="btn btn-success">
+                        <i class="fa-solid fa-upload"></i>
+                    </span>
+                </label>
+                <!-- <div class="mt-5 text-center">
+                    <button class="btn btn-success">Upload Profile</button>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="row my-5">
+        <!-- Duplicate -->
+         
+           @if ((userDownloadList | async)?.length>0) {
+            @for (item of userDownloadList | async; track $index) {
+                <div class="col-lg-3">
+                <div class="p-3">
+                    <div routerLink="/recipes/{{item.recipeId}}" class="card p-2" style="width: 18rem;">
+                        <img height="250" [src]="item.image" alt="...">
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <h5 class="card-title">{{item.name}}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+         </div>
+            }
+           }@else {
+            <div class="text-danger fw-bold">Download Not found !</div>
+           }
+         
+    </div>
+    </div>
+
+</div>
+
+<app-footer></app-footer>
