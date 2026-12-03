@@ -14,6 +14,6 @@ import { AsyncPipe, SlicePipe } from '@angular/common';
 })
 export class Home {
   api=inject(Api)
-
   allRecipes=this.api.getAllRecipesAPi()
+  allApprovedFeedback=this.api.getApprovedFeedbackAPI()
 }

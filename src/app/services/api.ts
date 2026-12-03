@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, Service } from '@angular/core';
 import { Observable } from 'rxjs';
+import { RecipeModel } from '../admin/models/recipeModel';
 
 @Injectable({
     providedIn:'root'
@@ -114,5 +115,21 @@ export class Api {
     //Get all Downloads - ADMIN
     getDownloadListAPI():Observable<any>{
     return this.http.get(`${this.server_url}/get-all-downloads`)
+    }
+
+    //Update Feedback Status - ADMIN
+    updateFeedbackStatusAPI(id:string,reqBody:any){        
+    return this.http.put(`${this.server_url}/feedback/${id}`,reqBody)
+    }
+
+
+    //Get all Approved Feedback - ADMIN
+    getApprovedFeedbackAPI():Observable<any>{
+    return this.http.get<any>(`${this.server_url}/approved-feedbacks`)
+    }
+
+    //Get all Approved Feedback - ADMIN
+    addRecipeAPI(recipe:RecipeModel){
+    return this.http.post(`${this.server_url}/add-recipe`,recipe)
     }
 }

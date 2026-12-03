@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Api } from '../../services/api';
 
 @Component({
   selector: 'app-user-list',
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './user-list.css',
   templateUrl: './user-list.html',
 })
-export class UserList {}
+export class UserList {
+  api=inject(Api)
+  allUsersList=this.api.getUserListAPI()
+}

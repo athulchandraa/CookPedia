@@ -10,6 +10,7 @@ import { DownloadList } from './download-list/download-list';
 import { ManageRecipe } from './manage-recipe/manage-recipe';
 import { RecipeList } from './recipe-list/recipe-list';
 import { UserList } from './user-list/user-list';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,6 @@ import { UserList } from './user-list/user-list';
     RecipeList,
     UserList,
   ],
-  imports: [CommonModule, AdminRoutingModule],
+  imports: [CommonModule, AdminRoutingModule, FormsModule],
 })
 export class AdminModule {}
