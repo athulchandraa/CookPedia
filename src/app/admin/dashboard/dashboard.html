@@ -1,1 +1,100 @@
-<p>dashboard works!</p>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-2">
+            <app-admin-sidebar></app-admin-sidebar>
+        </div>
+        <div class="col">
+            <div class="row">
+                <div class="d-flex bg-success justify-content-between align-items-center text-light p-3">
+                    <h3>
+                        <button class="btn">
+                            <i class="fa-solid fa-bars text-light fs-3"></i>
+                        </button>
+                        WELCOME ADMIN
+                    </h3>
+                    <!-- dropdown -->
+                     <div class="dropdown">
+                        <button class="btn dropdown-toggle text-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li class="d-flex">
+                                <button class="dropdown-item">
+                                    <i class="fa-solid fa-power-off"></i>
+                                    LOGOUT
+                                </button>
+                            </li>
+
+                        </ul>
+                     </div>
+                </div>
+            </div>
+            <div class="row my-5">
+                <!-- User Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(252, 177, 3);" class="d-flex justify-content-center align-items-center p-2 rounded text-light">
+                        <i class="fa-solid fa-users me-1 fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Users</h4>
+                            <h5>10</h5>
+                        </div>
+                    </div>
+
+                 </div>
+
+                 <!-- Recipe Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(111, 12, 241);" class="d-flex justify-content-center align-items-center p-2 rounded text-light">
+                        <i class="fa-solid fa-bowl-food me-1 fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Recipe</h4>
+                            <h5>10</h5>
+                        </div>
+                    </div>
+
+                 </div>
+
+                 <!-- User Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(21, 4, 19);" class="d-flex justify-content-center align-items-center p-2 rounded text-light">
+                        <i class="fa-solid fa-download me-1 fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Downloads</h4>
+                            <h5>10</h5>
+                        </div>
+                    </div>
+
+                 </div>
+
+                 <!-- User Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(22, 164, 183);" class="d-flex justify-content-center align-items-center p-2 rounded text-light">
+                        <i class="fa-solid fa-comments me-1 fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Feedbacks</h4>
+                            <h5>10</h5>
+                        </div>
+                    </div>
+
+                 </div>
+            </div>
+            <!-- CHARTS AND CALENDER -->
+             <div class="row mb-5">
+                <!-- Charts -->
+                <div class="col-lg-8">
+
+                    <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'"> </canvas>
+                    
+                </div>
+                <!-- Calender -->
+                <div class="col-lg-4">
+                    <mat-card class="demo-inline-calendar-card">
+                        <mat-calendar [(selected)]="selected"></mat-calendar>
+                    </mat-card>
+                </div>
+             </div>
+
+        </div>
+    </div>
+
+</div>

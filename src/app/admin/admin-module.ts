@@ -11,6 +11,12 @@ import { ManageRecipe } from './manage-recipe/manage-recipe';
 import { RecipeList } from './recipe-list/recipe-list';
 import { UserList } from './user-list/user-list';
 import { FormsModule } from '@angular/forms';
+import {MatCardModule} from '@angular/material/card';
+import {provideNativeDateAdapter} from '@angular/material/core';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import { BaseChartDirective } from 'ng2-charts';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+
 
 @NgModule({
   declarations: [
@@ -23,6 +29,7 @@ import { FormsModule } from '@angular/forms';
     RecipeList,
     UserList,
   ],
-  imports: [CommonModule, AdminRoutingModule, FormsModule],
+  imports: [CommonModule, AdminRoutingModule, FormsModule , MatCardModule, MatDatepickerModule , BaseChartDirective ],
+  providers: [provideNativeDateAdapter(),provideCharts(withDefaultRegisterables())],
 })
 export class AdminModule {}

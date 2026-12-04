@@ -4,8 +4,12 @@
             <app-admin-sidebar></app-admin-sidebar>
         </div>
         <div class="col-lg">
-            <h1>Add Recipe Details</h1>
-            {{recipeDetails() | json}}
+            @if(recipeId){
+                <h1>Edit Recipe</h1>
+            }@else{
+                <h1>Add Recipe Details</h1>
+            }
+            <!-- {{recipeDetails() | json}} -->
             <div class="border p-5 rounded my-5">
                 <div class="row">
                     <div class="col-lg-6">
@@ -28,9 +32,9 @@
                             </div>
                             <!-- List Instruction -->
                             @for (item of instructionArray; track $index) {
-                                <div>
-                                    <input [value]="item" readonly type="text" placeholder="Instruction" class="form-control">
-                                    <button class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
+                                <div class="d-flex">
+                                    <input [value]="item" readonly type="text" placeholder="Instruction" class="form-control my-1">
+                                    <button (click)="removeInstruction(item)" class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
                                 </div>
                             }
                         </div>
@@ -56,9 +60,9 @@
 
                             <!-- List Ingredients -->
                             @for (item of ingredientsArray; track $index) {
-                                <div>
-                                    <input [value]="item" readonly type="text" placeholder="Ingredients" class="form-control">
-                                    <button class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
+                                <div class="d-flex">
+                                    <input [value]="item" readonly type="text" placeholder="Ingredients" class="form-control my-1">
+                                    <button (click)="removeIngredients(item)" class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
                                 </div>
                             }
 
@@ -77,13 +81,17 @@
                         @for (item of mealArray; track $index) {
                             <span class="border rounded ps-2 me-1">
                                 {{item}}
-                                <button class="btn ms-1"><i class="fa-solid fa-x text-danger"></i></button>
+                                <button (click)="removeMeal(item)" class="btn ms-1"><i class="fa-solid fa-x text-danger"></i></button>
                             </span>
                         }
                     </div>
 
                 <div class="text-center mt-3">
-                    <button class="btn btn-primary">ADD RECIPE</button>
+                    @if(recipeId){
+                        <button (click)="UpdateRecipe()" class="btn btn-warning text-light">EDIT RECIPE</button>
+                    }@else {
+                        <button (click)="addRecipe()" class="btn btn-primary">ADD RECIPE</button>
+                    }
                 </div>
             </div>
             

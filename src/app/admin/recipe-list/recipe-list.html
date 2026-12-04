@@ -4,7 +4,11 @@
             <app-admin-sidebar></app-admin-sidebar>
         </div>
         <div class="col-lg">
-            <h1>Feedbacks</h1>
+            
+            <div class="d-flex justify-content-between align-items-center my-5">
+                <h1>All Recipes</h1>
+                <a routerLink="/admin/recipes-add" class="btn btn-success">ADD RECIPE</a>
+            </div>
             <table class="table my-5 table-striped table-hover">
                 <thead>
                     <tr>
@@ -27,7 +31,7 @@
                             <td>{{recipe.cuisine}}</td>
                             <td class="">
                                 <a routerLink="/admin/recipes/{{recipe._id}}" href=""><i class="fa-solid fa-edit"></i></a>
-                                <button class="btn text-danger ms-2"><i class="fa-solid fa-trash"></i></button>
+                                <button (click)="deleteRecipe(recipe._id)" class="btn text-danger ms-2"><i class="fa-solid fa-trash"></i></button>
                             </td>
                         </tr>
                      }

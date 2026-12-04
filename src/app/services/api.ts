@@ -132,4 +132,15 @@ export class Api {
     addRecipeAPI(recipe:RecipeModel){
     return this.http.post(`${this.server_url}/add-recipe`,recipe)
     }
+
+     //Edit Recipe - ADMIN
+    editRecipeAPI(recipeId:string,recipe:RecipeModel){
+    return this.http.put(`${this.server_url}/edit-recipe/${recipeId}`,recipe)
+    }
+
+
+    //Delete Recipe - ADMIN
+    deleteRecipeAPI(recipeId:string){
+    return this.http.delete(`${this.server_url}/delete-recipe/${recipeId}`)
+    }
 }

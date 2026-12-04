@@ -20,7 +20,17 @@ export class RecipeList {
     this.api.getAllRecipesAPi().subscribe((res:any)=>{
       this.allRecipes.set(res)
       console.log(this.allRecipes());
-      
     })
+  }
+
+    // delete Recipe
+  deleteRecipe(recipeId:string){
+    if(confirm("Are you Sure want to Delete The Recipe")){
+      this.api.deleteRecipeAPI(recipeId).subscribe((res:any)=>{
+      alert("Recipe Deleted Successfully")
+      this.getAllRecipe()
+    })
+    }
+
   }
 }
