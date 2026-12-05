@@ -1,3 +1,4 @@
+import { authGuard } from './guards/auth-guard';
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
 import { Recipes } from './recipes/recipes';
@@ -38,13 +39,13 @@ export const routes: Routes = [
         path:"register",component:Register,title:"Register"
     },
     {
-        path:"profile",component:Profile,title:"Profile"
+        path:"profile",canActivate:[authGuard],component:Profile,title:"Profile"
     },
     {
-        path:"recipes/save",component:Collection,title:"Collection"
+        path:"recipes/save",canActivate:[authGuard],component:Collection,title:"Collection"
     },
     {
-        path:"recipes/:id",component:View,title:"View Recipes"
+        path:"recipes/:id",canActivate:[authGuard],component:View,title:"View Recipes"
     },
     {
         path:"**",component:Pnf,title:"Page not Found"

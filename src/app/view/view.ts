@@ -8,7 +8,9 @@ import { Header } from '../header/header';
 import { Footer } from '../footer/footer';
 
 @Component({
-  imports: [AsyncPipe, JsonPipe, Header, Footer, RouterLink],
+
+  // ivde JsonPipe njan delete cheythittund incase error vannal atharikkum preshnam
+  imports: [AsyncPipe, Header, Footer, RouterLink],
   selector: 'app-view',
   styleUrl: './view.css',
   templateUrl: './view.html',

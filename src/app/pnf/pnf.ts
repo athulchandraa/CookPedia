@@ -1,9 +1,19 @@
 import { Component } from '@angular/core';
+import { AdminRoutingModule } from '../admin/admin-routing-module';
 
 @Component({
-  imports: [],
+  imports: [AdminRoutingModule],
   selector: 'app-pnf',
   styleUrl: './pnf.css',
   templateUrl: './pnf.html',
 })
-export class Pnf {}
+export class Pnf {
+  role:string=""
+
+  ngOnInit(){
+    if(sessionStorage.getItem('user')){
+      const user=JSON.parse(sessionStorage.getItem('user') || "")
+      this.role=user.role
+    }
+  }
+}
