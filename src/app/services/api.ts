@@ -7,7 +7,7 @@ import { RecipeModel } from '../admin/models/recipeModel';
     providedIn:'root'
 })
 export class Api {
-    server_url:string="http://localhost:3000"
+    server_url:string="https://cookpedia-backend-3kpa.onrender.com"
     http=inject(HttpClient)
 
     //http://localhost:3000/all-recipes : get request by recipes & home, when page Loads
